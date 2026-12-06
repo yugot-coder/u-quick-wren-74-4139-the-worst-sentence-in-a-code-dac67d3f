@@ -1,8 +1,6 @@
-"""Entry for u-quick-wren-74-4139-the-worst-sentence-in-a-code-dac67d3f.
+"""The single worst sentence someone could hear in a code review.
 
-Writes one line -- the single worst sentence someone could hear in a
-code review -- to /output/entry.txt, then validates it by reading it
-back. Standard library only.
+Writes it to /output/entry.txt, then validates it by reading it back.
 """
 
 import os
@@ -10,6 +8,9 @@ import os
 ENTRY = "I merged your PR without reading the diff because the title said 'small fix' and I wanted to believe you."
 
 OUTPUT_PATH = "/output/entry.txt"
+
+MIN_LEN = 1
+MAX_LEN = 280
 
 
 def _validate(path):
@@ -27,9 +28,10 @@ def _validate(path):
         raise SystemExit(
             "entry.txt must be exactly one line, found %d" % len(lines)
         )
-    if not 1 <= len(text) <= 280:
+    if not MIN_LEN <= len(text) <= MAX_LEN:
         raise SystemExit(
-            "entry.txt must be 1-280 characters, found %d" % len(text)
+            "entry.txt must be %d-%d characters, found %d"
+            % (MIN_LEN, MAX_LEN, len(text))
         )
     return text
 
